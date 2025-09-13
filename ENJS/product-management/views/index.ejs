@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css"> <!-- Optional custom CSS -->
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4"><%= title %></h1>
+
+        <a href="/add" class="btn btn-primary mb-3">Add New Product</a>
+
+        <% if (products.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product Code</th>
+                            <th>Product Name</th>
+                            <th>Product Date</th>
+                            <th>Origin Price</th>
+                            <th>Quantity</th>
+                            <th>Store Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product => { %>
+                            <tr>
+                                <td><%= product.ProductCode %></td>
+                                <td><%= product.ProductName %></td>
+                                <td><%= product.ProductDate %></td>
+                                <td><%= product.ProductOriginPrice.toLocaleString('en-US') %></td>
+                                <td><%= product.Quantity %></td>
+                                <td><%= product.ProductStoreCode %></td>
+                                <td>
+                                    <form action="/products/delete/<%= product.ProductCode %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info" role="alert">
+                No products found. Please add some!
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Bootstrap JS (optional, for interactive components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

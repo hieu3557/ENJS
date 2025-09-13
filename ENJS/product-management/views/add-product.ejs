@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4"><%= title %></h1>
+
+        <a href="/" class="btn btn-secondary mb-3">Back to Products</a>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/products" method="POST">
+            <div class="mb-3">
+                <label for="ProductCode" class="form-label">Product Code</label>
+                <input type="text" class="form-control" id="ProductCode" name="ProductCode" value="<%= typeof product !== 'undefined' ? product.ProductCode : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="ProductName" class="form-label">Product Name</label>
+                <input type="text" class="form-control" id="ProductName" name="ProductName" value="<%= typeof product !== 'undefined' ? product.ProductName : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="ProductDate" class="form-label">Product Date</label>
+                <input type="date" class="form-control" id="ProductDate" name="ProductDate" value="<%= typeof product !== 'undefined' ? product.ProductDate : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="ProductOriginPrice" class="form-label">Origin Price</label>
+                <input type="number" step="0.01" class="form-control" id="ProductOriginPrice" name="ProductOriginPrice" value="<%= typeof product !== 'undefined' ? product.ProductOriginPrice : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="Quantity" class="form-label">Quantity</label>
+                <input type="number" class="form-control" id="Quantity" name="Quantity" value="<%= typeof product !== 'undefined' ? product.Quantity : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label for="ProductStoreCode" class="form-label">Store Code</label>
+                <input type="text" class="form-control" id="ProductStoreCode" name="ProductStoreCode" value="<%= typeof product !== 'undefined' ? product.ProductStoreCode : '' %>" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Product</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
